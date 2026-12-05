@@ -13,10 +13,51 @@ nav a{margin-left:20px;text-decoration:none;color:#17233c;font-weight:bold}
 .hero{text-align:center;padding:75px 20px;background:transparent}
 .hero h1{font-size:38px;color:white}
 .hero p{font-size:18px;color:white}
-.games{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;padding:35px}
-.card{border:1px solid #ddd;border-radius:14px;padding:25px;width:250px;text-align:center;box-shadow:0 3px 12px #ddd}
-.card h2{color:#1765c1}
-button{background:#1765c1;color:white;border:0;padding:12px 22px;border-radius:8px;cursor:pointer}
+.games{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:22px;
+  padding:35px 20px;
+}
+
+.card{
+  background:rgba(3,12,40,0.94);
+  border:2px solid #00cfff;
+  border-radius:24px;
+  padding:25px;
+  width:280px;
+  text-align:center;
+  box-shadow:0 0 12px #00cfff;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 0 25px #00cfff;
+}
+
+.card h2{
+  color:white;
+  font-size:25px;
+}
+
+.card p{
+  color:#00eaff;
+  font-size:17px;
+}
+
+button{
+  background:linear-gradient(90deg,#0066ff,#003cff);
+  color:white;
+  border:2px solid #00cfff;
+  padding:13px 25px;
+  border-radius:14px;
+  cursor:pointer;
+  font-size:16px;
+  font-weight:bold;
+  box-shadow:0 0 12px #007bff;
+}
 footer{text-align:center;padding:25px;background:transparent;color:white}
   body{
   background:
