@@ -97,8 +97,8 @@ function addBlock(x,y,z,type){
  if(blockMap.has(k))return;
  const m=new THREE.Mesh(cube,mats[type]||mats.grass);
  m.position.set(x,y,z);
- m.castShadow=true;
- m.receiveShadow=true;
+ m.castShadow=false;
+m.receiveShadow=false;
  m.userData.type=type;
  scene.add(m);
  blocks.push(m);
