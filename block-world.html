@@ -14,6 +14,40 @@ body{margin:0;overflow:hidden;font-family:Arial;background:#80c9f5}
 #bar{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:3}
 .slot{width:55px;height:55px;border:3px solid #ddd;background:#222b;color:white;border-radius:7px;font-size:12px}
 .slot.active{border:4px solid yellow;background:#555}
+ #inventory{
+ display:none;
+ position:fixed;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ width:320px;
+ padding:20px;
+ background:#252525;
+ border:4px solid #aaa;
+ border-radius:12px;
+ color:white;
+ z-index:10;
+ text-align:center;
+}
+
+#inventory.open{
+ display:block;
+}
+
+#inventoryGrid{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+}
+
+.inventory-slot{
+ height:55px;
+ background:#444;
+ border:2px solid #999;
+ border-radius:6px;
+ color:white;
+ font-size:22px;
+}
 #help{position:fixed;bottom:78px;width:100%;text-align:center;color:white;text-shadow:2px 2px 4px black;font-size:12px;pointer-events:none}
 #cross{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);color:white;font-size:24px;text-shadow:1px 1px 3px black;pointer-events:none}
 </style>
@@ -34,7 +68,20 @@ body{margin:0;overflow:hidden;font-family:Arial;background:#80c9f5}
 <button class="slot" data-type="wood">8<br>🪵</button>
 <button class="slot" data-type="stone">9<br>⬜</button>
 </div>
-
+<div id="inventory">
+ <h3>🎒 Inventory</h3>
+ <div id="inventoryGrid">
+  <button class="inventory-slot">🟩</button>
+  <button class="inventory-slot">🟫</button>
+  <button class="inventory-slot">⬜</button>
+  <button class="inventory-slot">🪵</button>
+  <button class="inventory-slot">🌿</button>
+  <button class="inventory-slot">🟨</button>
+  <button class="inventory-slot"></button>
+  <button class="inventory-slot"></button>
+ </div>
+ <p>Press E to close</p>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 const scene=new THREE.Scene();
@@ -224,6 +271,13 @@ const keys={};
 
 document.addEventListener("keydown",e=>{
  keys[e.code]=true;
+  if(e.code==="KeyE"){
+  const inv=document.getElementById("inventory");
+  inv.classList.toggle("open");
+  if(inv.classList.contains("open")){
+   document.exitPointerLock();
+  }
+ }
  if(e.code.startsWith("Digit")){
   const s=document.querySelectorAll(".slot")[Number(e.code.slice(5))-1];
   if(s)s.click();
