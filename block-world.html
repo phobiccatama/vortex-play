@@ -114,8 +114,8 @@ function heightAt(x,z){
 }
 
 // Hills and ground
-for(let x=-22;x<=22;x++){
- for(let z=-22;z<=22;z++){
+for(let x=-50;x<=50;x++){
+ for(let z=-50;z<=50;z++){
   const h=heightAt(x,z);
   for(let y=-3;y<=h;y++){
    let type=y===h?(h<=0?"sand":"grass"):(y<h-2?"stone":"dirt");
@@ -299,8 +299,8 @@ function animate(){
  if(keys.KeyA)player.position.addScaledVector(right,-speed);
  if(keys.KeyD)player.position.addScaledVector(right,speed);
 
- player.position.x=THREE.MathUtils.clamp(player.position.x,-21,21);
- player.position.z=THREE.MathUtils.clamp(player.position.z,-21,21);
+ player.position.x=THREE.MathUtils.clamp(player.position.x,-49,49);
+player.position.z=THREE.MathUtils.clamp(player.position.z,-49,49);
  vy-=.007;
  player.position.y+=vy;
  const ground=heightAt(Math.round(player.position.x),Math.round(player.position.z))+1.7;
